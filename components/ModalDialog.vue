@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   modelValue: boolean
   title: string
   message?: string
@@ -42,7 +42,11 @@ const props = defineProps<{
   cancelText?: string
   confirmText?: string
   confirmColor?: string
-}>()
+}>(), {
+  cancelText: 'Отмена',
+  confirmText: 'Подтвердить',
+  confirmColor: 'gray'
+})
 
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]

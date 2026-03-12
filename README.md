@@ -1,112 +1,112 @@
-# Notes App - Nuxt.js 3/4
+# Приложение заметок - Nuxt.js 3/4
 
-A simple notes application with todo lists built with Nuxt.js 3/4, Composition API, and Pinia for state management.
+Простое приложение для заметок со списками задач, созданное с использованием Nuxt.js 3/4, Composition API и Pinia для управления состоянием.
 
-## Features
+## Возможности
 
-- **Two-page SPA**:
-  - **Home Page**: View all notes with preview of tasks
-  - **Edit Page**: Create/edit notes with full todo list functionality
+- **Две страницы**:
+  - **Главная страница**: Просмотр всех заметок с предпросмотром задач
+  - **Страница редактирования**: Создание/редактирование заметок с полным функционалом списка задач
 
-- **Note Management**:
-  - Create new notes
-  - Edit note title and todos
-  - Delete notes (with confirmation)
-  - Navigate between notes
+- **Управление заметками**:
+  - Создание новых заметок
+  - Редактирование заголовка и задач заметки
+  - Удаление заметок (с подтверждением)
+  - Навигация между заметками
 
-- **Todo Management**:
-  - Add/remove todo items
-  - Mark todos as complete/incomplete
-  - Edit todo text (double-click or pencil icon)
+- **Управление задачами**:
+  - Добавление/удаление задач
+  - Отметка задач как выполненных/невыполненных
+  - Редактирование текста задачи (двойной клик или иконка карандаша)
 
-- **Undo/Redo**:
-  - `Ctrl+Z` / `Cmd+Z` - Undo last change
-  - `Shift+Ctrl+Z` / `Shift+Cmd+Z` - Redo undone change
+- **Отмена/Повтор**:
+  - `Ctrl+Z` / `Cmd+Z` - Отменить последнее изменение
+  - `Shift+Ctrl+Z` / `Shift+Cmd+Z` - Повторить отменённое изменение
 
-- **Data Persistence**: All data is saved to localStorage and survives page reloads
+- **Сохранение данных**: Все данные сохраняются в localStorage и сохраняются после перезагрузки страницы
 
 - **UI/UX**:
-  - Responsive design (mobile-first)
-  - Neutral color palette
-  - Modal confirmations (no alerts)
-  - Smooth animations and transitions
-  - FontAwesome icons
+  - Адаптивный дизайн (mobile-first)
+  - Нейтральная цветовая палитра
+  - Подтверждения через модальные окна (без alert)
+  - Плавные анимации и переходы
+  - Иконки FontAwesome
 
-## Tech Stack
+## Технологии
 
-- **Framework**: Nuxt.js 3/4
-- **State Management**: Pinia
-- **UI Components**: Nuxt UI
-- **Icons**: FontAwesome 6
-- **Styling**: SCSS/SASS
-- **Containerization**: Docker & Docker Compose
+- **Фреймворк**: Nuxt.js 3/4
+- **Управление состоянием**: Pinia
+- **UI компоненты**: Nuxt UI
+- **Иконки**: FontAwesome 6
+- **Стили**: SCSS/SASS
+- **Контейнеризация**: Docker & Docker Compose
 
-## Getting Started
+## Начало работы
 
-### Local Development
+### Локальная разработка
 
 ```bash
-# Install dependencies
+# Установка зависимостей
 npm install
 
-# Start development server
+# Запуск сервера разработки
 npm run dev
 
-# Build for production
+# Сборка для продакшена
 npm run build
 
-# Preview production build
+# Предпросмотр продакшен сборки
 npm run preview
 ```
 
-### Docker Deployment
+### Развёртывание в Docker
 
 ```bash
-# Build and run with Docker Compose
+# Сборка и запуск с Docker Compose
 docker-compose up --build
 
-# Access the application at http://localhost:3000
+# Доступ к приложению по адресу http://localhost:3000
 ```
 
-## Project Structure
+## Структура проекта
 
 ```
-├── assets/scss/          # SCSS stylesheets
+├── assets/scss/          # SCSS стили
 │   └── main.scss
-├── components/           # Vue components
-│   ├── ModalDialog.vue   # Reusable confirmation modal
-│   ├── NoteCard.vue      # Note preview card
-│   ├── NoteForm.vue      # Note editing form
-│   └── TodoItem.vue      # Individual todo item
-├── pages/               # Application pages
-│   ├── index.vue        # Home page (notes list)
+├── components/           # Vue компоненты
+│   ├── ModalDialog.vue   # Универсальное модальное окно
+│   ├── NoteCard.vue      # Карточка предпросмотра заметки
+│   ├── NoteForm.vue      # Форма редактирования заметки
+│   └── TodoItem.vue      # Отдельный элемент задачи
+├── pages/               # Страницы приложения
+│   ├── index.vue        # Главная страница (список заметок)
 │   └── note/
-│       └── [id].vue     # Edit note page
-├── stores/              # Pinia stores
-│   └── notes.ts         # Notes store with CRUD & undo/redo
-├── types/               # TypeScript types
-│   └── index.ts         # Note & Todo interfaces
-├── app.vue              # Root component
-├── nuxt.config.ts       # Nuxt configuration
-├── Dockerfile           # Docker build configuration
-└── docker-compose.yaml  # Docker Compose configuration
+│       └── [id].vue     # Страница редактирования заметки
+├── stores/              # Pinia хранилища
+│   └── notes.ts         # Хранилище заметок с CRUD и отменой/повтором
+├── types/               # TypeScript типы
+│   └── index.ts         # Интерфейсы Note и Todo
+├── app.vue              # Корневой компонент
+├── nuxt.config.ts       # Конфигурация Nuxt
+├── Dockerfile           # Конфигурация Docker сборки
+└── docker-compose.yaml  # Конфигурация Docker Compose
 ```
 
-## Keyboard Shortcuts
+## Горячие клавиши
 
-| Shortcut | Action |
-|----------|--------|
-| `Ctrl+Z` / `Cmd+Z` | Undo |
-| `Shift+Ctrl+Z` / `Shift+Cmd+Z` | Redo |
-| `Enter` (in edit input) | Save todo text |
-| `Escape` (in edit input) | Cancel editing |
+| Комбинация | Действие |
+|------------|----------|
+| `Ctrl+Z` / `Cmd+Z` | Отменить |
+| `Shift+Ctrl+Z` / `Shift+Cmd+Z` | Повторить |
+| `Enter` (в поле редактирования) | Сохранить текст задачи |
+| `Escape` (в поле редактирования) | Отменить редактирование |
 
-## Browser Support
+## Поддержка браузеров
 
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
+- Chrome/Edge (последние версии)
+- Firefox (последние версии)
+- Safari (последние версии)
 
-## License
+## Лицензия
 
 MIT

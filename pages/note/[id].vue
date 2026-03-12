@@ -9,9 +9,9 @@
             icon="i-heroicons-arrow-left"
             @click="goBack"
           >
-            Back
+            Назад
           </UButton>
-          <h1 class="page-title">Edit Note</h1>
+          <h1 class="page-title">Редактирование заметки</h1>
         </div>
         <div class="header-actions">
           <div class="undo-redo-actions">
@@ -20,7 +20,7 @@
               variant="outline"
               icon="i-heroicons-arrow-uturn-left"
               :disabled="!canUndo"
-              title="Undo (Ctrl+Z)"
+              title="Отменить (Ctrl+Z)"
               @click="handleUndo"
             />
             <UButton
@@ -28,7 +28,7 @@
               variant="outline"
               icon="i-heroicons-arrow-uturn-right"
               :disabled="!canRedo"
-              title="Redo (Shift+Ctrl+Z)"
+              title="Повторить (Shift+Ctrl+Z)"
               @click="handleRedo"
             />
           </div>
@@ -37,7 +37,7 @@
             variant="outline"
             @click="openCancelModal"
           >
-            Cancel
+            Отмена
           </UButton>
           <UButton
             color="red"
@@ -45,14 +45,14 @@
             icon="i-heroicons-trash"
             @click="openDeleteModal"
           >
-            Delete
+            Удалить
           </UButton>
           <UButton
             color="gray"
             icon="i-heroicons-check"
             @click="saveChanges"
           >
-            Save
+            Сохранить
           </UButton>
         </div>
       </div>
@@ -61,8 +61,8 @@
     <main class="page-main">
       <div v-if="!note" class="not-found">
         <i class="fa-solid fa-triangle-exclamation"></i>
-        <h2>Note not found</h2>
-        <UButton to="/" color="gray">Go Home</UButton>
+        <h2>Заметка не найдена</h2>
+        <UButton to="/" color="gray">На главную</UButton>
       </div>
       
       <div v-else class="edit-container">
@@ -82,11 +82,11 @@
     <!-- Delete Confirmation Modal -->
     <ModalDialog
       v-model="deleteModalOpen"
-      title="Delete Note"
-      message="Are you sure you want to delete this note? This action cannot be undone."
+      title="Удалить заметку"
+      message="Вы уверены, что хотите удалить эту заметку? Это действие нельзя отменить."
       show-cancel
-      cancel-text="Cancel"
-      confirm-text="Delete"
+      cancel-text="Отмена"
+      confirm-text="Удалить"
       confirm-color="red"
       @confirm="confirmDelete"
     />
@@ -94,11 +94,11 @@
     <!-- Cancel Confirmation Modal -->
     <ModalDialog
       v-model="cancelModalOpen"
-      title="Cancel Editing"
-      message="Are you sure you want to cancel? All unsaved changes will be lost."
+      title="Отменить редактирование"
+      message="Вы уверены, что хотите отменить? Все несохранённые изменения будут потеряны."
       show-cancel
-      cancel-text="Continue Editing"
-      confirm-text="Discard Changes"
+      cancel-text="Продолжить редактирование"
+      confirm-text="Отменить изменения"
       confirm-color="red"
       @confirm="confirmCancel"
     />
@@ -239,7 +239,7 @@ const confirmCancel = () => {
 
 // Page metadata
 useHead({
-  title: () => note.value ? `Edit "${note.value.title}" - Notes App` : 'Edit Note - Notes App'
+  title: () => note.value ? `Редактирование "${note.value.title}" - Приложение заметок` : 'Редактирование заметки - Приложение заметок'
 })
 </script>
 

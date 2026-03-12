@@ -20,7 +20,7 @@
         />
       </template>
       <template v-else>
-        <span class="todo-text" @dblclick="startEdit">{{ todo.text || 'Empty task' }}</span>
+        <span class="todo-text" @dblclick="startEdit">{{ todo.text || 'Пустая задача' }}</span>
       </template>
     </div>
     

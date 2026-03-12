@@ -23,7 +23,7 @@
     <div class="note-card-body">
       <div v-if="note.todos.length === 0" class="no-todos">
         <i class="fa-regular fa-clipboard"></i>
-        <span>No tasks yet</span>
+        <span>Задач пока нет</span>
       </div>
       <div v-else class="todos-preview">
         <div
@@ -37,10 +37,10 @@
             disabled
             class="todo-checkbox-disabled"
           />
-          <span :class="{ completed: todo.completed }">{{ todo.text || 'Empty task' }}</span>
+          <span :class="{ completed: todo.completed }">{{ todo.text || 'Пустая задача' }}</span>
         </div>
         <div v-if="note.todos.length > MAX_PREVIEW_TODOS" class="todos-more">
-          +{{ note.todos.length - MAX_PREVIEW_TODOS }} more
+          ещё +{{ note.todos.length - MAX_PREVIEW_TODOS }}
         </div>
       </div>
     </div>
@@ -48,7 +48,7 @@
     <div class="note-card-footer">
       <span class="todo-count">
         <i class="fa-solid fa-list-check"></i>
-        {{ completedCount }}/{{ note.todos.length }} completed
+        {{ completedCount }}/{{ note.todos.length }} выполнено
       </span>
       <span class="updated-date">
         <i class="fa-regular fa-clock"></i>
@@ -87,13 +87,13 @@ const formatDate = (timestamp: number) => {
   const days = Math.floor(diff / (1000 * 60 * 60 * 24))
   
   if (days === 0) {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
   } else if (days === 1) {
-    return 'Yesterday'
+    return 'Вчера'
   } else if (days < 7) {
-    return `${days} days ago`
+    return `${days} дн. назад`
   } else {
-    return date.toLocaleDateString([], { month: 'short', day: 'numeric' })
+    return date.toLocaleDateString('ru-RU', { month: 'short', day: 'numeric' })
   }
 }
 </script>

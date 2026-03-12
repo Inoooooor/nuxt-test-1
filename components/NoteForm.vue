@@ -3,7 +3,7 @@
     <div class="note-form-header">
       <UInput
         v-model="localTitle"
-        placeholder="Note title"
+        placeholder="Название заметки"
         class="title-input"
         size="xl"
         @update:model-value="$emit('update:title', $event)"
@@ -14,7 +14,7 @@
       <div class="todos-header">
         <h4 class="todos-title">
           <i class="fa-solid fa-list-check"></i>
-          Tasks
+          Задачи
         </h4>
         <UButton
           color="gray"
@@ -23,13 +23,13 @@
           icon="i-heroicons-plus"
           @click="$emit('add-todo')"
         >
-          Add Task
+          Добавить задачу
         </UButton>
       </div>
       
       <div v-if="todos.length === 0" class="empty-todos">
         <i class="fa-regular fa-clipboard"></i>
-        <p>No tasks yet. Click "Add Task" to create one.</p>
+        <p>Задач пока нет. Нажмите «Добавить задачу», чтобы создать её.</p>
       </div>
       
       <TransitionGroup name="todo-list" tag="div" class="todos-container">

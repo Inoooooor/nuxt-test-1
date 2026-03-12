@@ -4,7 +4,7 @@
       <div class="header-content">
         <h1 class="page-title">
           <i class="fa-solid fa-note-sticky"></i>
-          My Notes
+          Мои заметки
         </h1>
         <UButton
           color="gray"
@@ -12,7 +12,7 @@
           size="lg"
           @click="createNewNote"
         >
-          New Note
+          Новая заметка
         </UButton>
       </div>
     </header>
@@ -22,9 +22,9 @@
         <div class="empty-state-icon">
           <i class="fa-regular fa-folder-open"></i>
         </div>
-        <h2 class="empty-state-title">No notes yet</h2>
+        <h2 class="empty-state-title">Заметок пока нет</h2>
         <p class="empty-state-description">
-          Create your first note to get started
+          Создайте свою первую заметку, чтобы начать
         </p>
         <UButton
           color="gray"
@@ -32,7 +32,7 @@
           size="lg"
           @click="createNewNote"
         >
-          Create Note
+          Создать заметку
         </UButton>
       </div>
       
@@ -49,11 +49,11 @@
     
     <ModalDialog
       v-model="deleteModalOpen"
-      title="Delete Note"
-      message="Are you sure you want to delete this note? This action cannot be undone."
+      title="Удалить заметку"
+      message="Вы уверены, что хотите удалить эту заметку? Это действие нельзя отменить."
       show-cancel
-      cancel-text="Cancel"
-      confirm-text="Delete"
+      cancel-text="Отмена"
+      confirm-text="Удалить"
       confirm-color="red"
       @confirm="confirmDelete"
     />
@@ -99,7 +99,7 @@ const confirmDelete = () => {
 
 // Page metadata
 useHead({
-  title: 'My Notes - Notes App'
+  title: 'Мои заметки - Приложение заметок'
 })
 </script>
 
