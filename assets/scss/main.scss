@@ -98,6 +98,29 @@ body {
   outline-offset: 2px;
 }
 
+// Fix input focus backgrounds
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: $color-white !important;
+  color: $color-text-primary !important;
+}
+
+// Fix checkbox focus
+input[type="checkbox"]:focus {
+  accent-color: $color-primary;
+}
+
+// Nuxt UI input fixes
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus {
+  background-color: $color-white !important;
+  color: $color-text-primary !important;
+}
+
 // Selection styles
 ::selection {
   background-color: $color-primary;

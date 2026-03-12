@@ -1,5 +1,5 @@
 <template>
-  <div class="note-card">
+  <div class="note-card flex flex-col ">
     <div class="note-card-header">
       <h3 class="note-card-title">{{ note.title }}</h3>
       <div class="note-card-actions">
@@ -45,7 +45,7 @@
       </div>
     </div>
     
-    <div class="note-card-footer">
+    <div class="note-card-footer mt-auto">
       <span class="todo-count">
         <i class="fa-solid fa-list-check"></i>
         {{ completedCount }}/{{ note.todos.length }} выполнено

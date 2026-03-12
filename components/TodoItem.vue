@@ -91,6 +91,8 @@ watch(() => props.todo.text, (newText) => {
 </script>
 
 <style lang="scss">
+@import '~/assets/scss/main.scss';
+
 .todo-item {
   display: flex;
   align-items: center;
@@ -158,10 +160,14 @@ watch(() => props.todo.text, (newText) => {
   border-radius: 0.25rem;
   font-size: 0.9375rem;
   outline: none;
-  
+  background-color: $color-white;
+  color: $color-text-primary;
+
   &:focus {
     border-color: #3b82f6;
     box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+    background-color: $color-white;
+    color: $color-text-primary;
   }
 }
 

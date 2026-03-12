@@ -93,7 +93,7 @@ export const useNotesStore = defineStore('notes', {
     },
 
     // CRUD Operations
-    createNote(title: string = 'New Note') {
+    createNote(title: string = 'Новая заметка') {
       const now = Date.now()
       const newNote: Note = {
         id: generateId(),

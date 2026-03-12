@@ -94,15 +94,19 @@ watch(() => props.title, (newTitle) => {
 
 .title-input {
   width: 100%;
-  
+
   :deep(input) {
     font-size: 1.25rem;
     font-weight: 600;
     border: none;
     padding: 0.5rem;
-    
+    background-color: white;
+    color: #111827;
+
     &:focus {
       box-shadow: none;
+      background-color: white;
+      color: #111827;
     }
   }
 }
