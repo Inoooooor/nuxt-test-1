@@ -6,7 +6,7 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
+# Install all dependencies (including dev)
 RUN npm install
 
 # Copy project files
@@ -20,9 +20,10 @@ FROM node:20-alpine AS production
 
 WORKDIR /app
 
-# Copy package files and install production dependencies only
+# Copy package files and install only production dependencies
+# We need to disable the postinstall script since nuxt is a dev dependency
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm install --omit=dev --ignore-scripts
 
 # Copy built application from builder stage
 COPY --from=builder /app/.output ./.output
